@@ -20,6 +20,20 @@ Implements the local SOC Command Center (`server.mjs`), typed REST API v1 client
 ## 13 Dedicated Views
 `Overview`, `Assets`, `Alerts`, `Cases`, `Detections`, `Identity`, `Cloud`, `Network`, `Evidence`, `Playbooks`, `Compliance`, `Integrations`, and `Settings` — each reachable via deep-link hash routing (`#/overview` .. `#/settings`).
 
+## Screenshots
+
+- **Overview (`#/overview`)**:
+
+  ![Overview](../../docs/screenshots/dashboard-overview.jpg)
+
+- **Alerts (`#/alerts`)**:
+
+  ![Alerts](../../docs/screenshots/dashboard-alerts.jpg)
+
+- **Cases (`#/cases`)**:
+
+  ![Cases](../../docs/screenshots/dashboard-cases.jpg)
+
 ## Running & Verification
 ```powershell
 # Start dashboard on http://127.0.0.1:3000

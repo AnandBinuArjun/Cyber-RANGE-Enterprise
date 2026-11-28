@@ -71,6 +71,20 @@ The dashboard at `http://127.0.0.1:3000` implements 13 dedicated views:
 
 Visual design uses the **Carbon Black / Graphite / Warm Ivory / Signal Orange** palette (`#090A0B` background, `#141618` surface, `#202326` secondary surface, `#34383D` borders, `#F2F0E9` primary text at `17.38:1` WCAG AAA contrast, `#9CA3AF` secondary text at `7.80:1`, `#FF6B35` Signal Orange primary actions at `6.99:1`, and `#52E5B5` Digital Mint healthy status at `12.49:1`).
 
+### Screenshots
+
+**Overview (`#/overview`)** — Portfolio readiness, `[FIXTURE + LIVE PROBE LABELLED]` mode indicator, and scope/safety controls:
+
+![CyberRange Enterprise SOC Dashboard — Overview](docs/screenshots/dashboard-overview.jpg)
+
+**SIEM Alert Triage Queue (`#/alerts`)** — Correlated alerts with source provenance links, severity badges, and rule inspection:
+
+![CyberRange Enterprise SOC Dashboard — Alerts](docs/screenshots/dashboard-alerts.jpg)
+
+**Investigation Cases (`#/cases`)** — 12 sanitised incident investigation reports with ATT&CK technique tags and SHA-256 evidence manifests:
+
+![CyberRange Enterprise SOC Dashboard — Cases](docs/screenshots/dashboard-cases.jpg)
+
 ---
 
 ## Repository Structure
