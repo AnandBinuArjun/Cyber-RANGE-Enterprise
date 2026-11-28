@@ -126,19 +126,43 @@ def test_phase1_wazuh_adapter_retries_pagination_dedup_and_real_windows_event(
     assert len(fetched_agents) == 1
     assert call_count["agents"] == 2
 
-    # 2. Capture one REAL benign Windows event from local Windows host
-    real_win_event = read_real_benign_windows_event(channel="Application")
-    assert real_win_event["provenance"] in ("live_windows_eventlog", "live_windows_host_telemetry")
+    # 2. Capture one REAL benign Windows event on Windows, or visibly labelled [FIXTURE] event on non-Windows CI
+    import platform
+
+    is_windows = platform.system().lower() == "windows"
+    if is_windows:
+        real_win_event = read_real_benign_windows_event(channel="Application")
+        assert real_win_event["provenance"] in ("live_windows_eventlog", "live_windows_host_telemetry")
+        ingest_mode = "live"
+    else:
+        real_win_event = {
+            "id": "fixture-ci-host-heartbeat-001",
+            "timestamp": "2026-11-28T00:00:00Z",
+            "provenance": "fixture_ci_host_telemetry",
+            "agent": {"id": "wazuh-agent-win01", "name": "win01.lab.example.test"},
+            "rule": {
+                "id": "win-host-heartbeat",
+                "level": 5,
+                "description": "[FIXTURE] Benign host heartbeat event for non-Windows CI",
+            },
+            "windows_event": {
+                "channel": "Application",
+                "provider": "FixtureCIProbe",
+                "event_id": 1000,
+                "record_id": 1,
+            },
+        }
+        ingest_mode = "fixture"
     assert real_win_event["windows_event"]["record_id"] >= 1
 
-    # 3. Ingest batch once -> 1 asset upserted, 1 real event ingested, 1 alert created
+    # 3. Ingest batch once -> 1 asset upserted, 1 event ingested, 1 alert created
     summary_1 = run_coroutine_synchronously(
         adapter.ingest_batch(
             session=db_session,
             connector=connector,
             raw_agents=fetched_agents,
             raw_alerts=[real_win_event],
-            data_mode="live",
+            data_mode=ingest_mode,
         )
     )
     assert summary_1.assets_upserted == 1
@@ -154,7 +178,7 @@ def test_phase1_wazuh_adapter_retries_pagination_dedup_and_real_windows_event(
             connector=connector,
             raw_agents=fetched_agents,
             raw_alerts=[real_win_event],
-            data_mode="live",
+            data_mode=ingest_mode,
         )
     )
     assert summary_2.events_ingested == 0
