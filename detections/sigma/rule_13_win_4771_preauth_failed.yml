@@ -1,0 +1,35 @@
+title: Kerberos Pre-Authentication Failures Burst (EventID 4771)
+id: 10000000-0000-4000-8000-000000000013
+rule_key: WIN-KRB-4771
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Kerberos Pre-Authentication Failures Burst (EventID
+  4771)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1110/001/
+tags:
+- attack.credential_access
+- attack.t1110.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- FailureCount5m
+detection:
+  selection:
+    EventID: 4771
+    FailureCount5m_gte: 6
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: medium
+test_fixtures:
+  positive: FIXTURE-POS-WIN-KRB-4771
+  negative: FIXTURE-NEG-WIN-KRB-4771

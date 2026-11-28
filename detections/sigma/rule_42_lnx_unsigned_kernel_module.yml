@@ -1,0 +1,34 @@
+title: Linux Unsigned Kernel Module Loaded via insmod/modprobe
+id: 10000000-0000-4000-8000-000000000042
+rule_key: LNX-KERNEL-INSMOD
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Linux Unsigned Kernel Module Loaded via insmod/modprobe'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1547/006/
+tags:
+- attack.persistence
+- attack.t1547.006
+- attack.v15
+logsource:
+  product: linux
+  service: auditd
+required_fields:
+- EventCode
+- UnsignedLkmFlag
+detection:
+  selection:
+    EventCode: 8005
+    UnsignedLkmFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-LNX-KERNEL-INSMOD
+  negative: FIXTURE-NEG-LNX-KERNEL-INSMOD

@@ -1,0 +1,35 @@
+title: Unapproved Local or Domain User Account Created (EventID 4720)
+id: 10000000-0000-4000-8000-000000000008
+rule_key: WIN-IAM-4720
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Unapproved Local or Domain User Account Created
+  (EventID 4720)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1136/001/
+tags:
+- attack.persistence
+- attack.t1136.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- OutsideChangeWindow
+detection:
+  selection:
+    EventID: 4720
+    OutsideChangeWindow_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: medium
+test_fixtures:
+  positive: FIXTURE-POS-WIN-IAM-4720
+  negative: FIXTURE-NEG-WIN-IAM-4720

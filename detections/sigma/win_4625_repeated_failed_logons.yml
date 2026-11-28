@@ -1,0 +1,35 @@
+title: Repeated Failed Windows Logons (Brute Force / Password Spraying)
+id: 10000000-0000-4000-8000-000000000001
+rule_key: WIN-AUTH-4625
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Repeated Failed Windows Logons (Brute Force / Password
+  Spraying)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1110/001/
+tags:
+- attack.credential_access
+- attack.t1110.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- FailedCount
+detection:
+  selection:
+    EventID: 4625
+    FailedCount_gte: 5
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-AUTH-4625
+  negative: FIXTURE-NEG-WIN-AUTH-4625

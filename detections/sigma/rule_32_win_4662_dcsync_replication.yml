@@ -1,0 +1,35 @@
+title: Active Directory Directory Replication Rights Abused (DCSync EventID 4662)
+id: 10000000-0000-4000-8000-000000000032
+rule_key: WIN-AD-4662-DCSYNC
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Active Directory Directory Replication Rights Abused
+  (DCSync EventID 4662)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1003/006/
+tags:
+- attack.credential_access
+- attack.t1003.006
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- NonDcReplicationFlag
+detection:
+  selection:
+    EventID: 4662
+    NonDcReplicationFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-WIN-AD-4662-DCSYNC
+  negative: FIXTURE-NEG-WIN-AD-4662-DCSYNC

@@ -1,0 +1,29 @@
+playbook_id: PLAYBOOK-01
+name: isolate_compromised_windows_endpoint
+version: 1.0.0
+status: active
+data_mode: fixture
+trigger_rule_key: WIN-SYSMON-10-LSASS
+allowlisted_action_type: isolate_host
+description: '[FIXTURE] Move Windows endpoint to quarantine VLAN 30 and restrict east-west
+  traffic'
+safety_controls:
+  requires_idempotency_key: true
+  requires_independent_approver: true
+  prohibit_self_approval: true
+  bind_sha256_parameter_hash: true
+  approval_expiry_minutes: 15
+  worker_rechecks_scope_manifest: true
+  worker_rechecks_asset_heartbeat_minutes: 15
+  respects_emergency_stop: true
+steps:
+- 1. Preview scope impact, target asset allowlist, and rollback plan.
+- 2. Responder submits POST /api/v1/labs/{lab_id}/actions with type='isolate_host'
+  and Idempotency-Key.
+- 3. Independent Approver verifies canonical parameter_hash and submits POST /approve.
+- 4. LabActionExecutorWorker rechecks emergency_stop, scope manifest, approval expiry,
+  and asset heartbeat.
+- 5. Worker captures pre_snapshot, executes allowlisted action, and records post_snapshot
+  verification.
+- 6. Rollback procedure restores pre_snapshot state and records append-only audit
+  entry.

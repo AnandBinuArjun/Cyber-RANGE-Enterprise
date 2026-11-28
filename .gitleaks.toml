@@ -1,0 +1,10 @@
+# Gitleaks configuration. The only allow-listed value is the clearly labelled, non-production
+# HS256 test key used by fixtures and the local demo dashboard.
+title = "CyberRange Enterprise gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Labelled fixture-only test key (never used outside local/test)"
+regexes = ['''FIXTURE_ONLY_HS256_TEST_VERIFICATION_KEY_DO_NOT_USE_IN_PROD''']

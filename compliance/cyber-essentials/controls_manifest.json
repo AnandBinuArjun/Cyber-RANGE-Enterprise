@@ -1,0 +1,14 @@
+{
+  "framework": "cyber-essentials",
+  "disclaimer": "DISCLAIMER: These records represent engineering control-to-evidence mappings within the authorised CyberRange Enterprise validation lab. They do NOT constitute an accredited ISO/IEC 27001, NIST, NCSC CAF, or Cyber Essentials certification claim.",
+  "controls": [
+    {
+      "framework": "cyber-essentials",
+      "control_key": "CE-FW-01",
+      "control_title": "Boundary Firewalls and Default-Deny Scope Manifest",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/scope.py",
+      "verification_test": "tests/unit/test_scope_manifest.py::test_verify_egress_url_ssrf_enforcement"
+    }
+  ]
+}

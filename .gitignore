@@ -1,0 +1,75 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets (NEVER COMMIT SECRETS)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.kdbx
+secrets/
+
+# Evidence & raw forensic artefacts (keep outside Git per REPOSITORY_STRUCTURE.md)
+evidence/*
+!evidence/README.md
+forensics/*.raw
+forensics/*.mem
+forensics/*.pcap
+forensics/*.pcapng
+forensics/*.evtx
+*.vmdk
+*.vhdx
+*.ova
+*.iso
+
+# Database & local state
+*.db
+*.sqlite
+*.sqlite3
+postgres-data/
+redis-data/
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js dashboard build artefacts
+node_modules/
+apps/dashboard/.next/
+apps/dashboard/out/
+apps/dashboard/dist/
+apps/dashboard/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Terraform & Ansible state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+*.retry
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

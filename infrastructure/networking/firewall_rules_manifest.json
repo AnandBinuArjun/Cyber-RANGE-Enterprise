@@ -1,0 +1,47 @@
+{
+  "firewall_policy": "default_deny_all_inter_zone",
+  "zones": {
+    "management_net": "10.77.10.0/24",
+    "monitoring_net": "10.77.20.0/24",
+    "targets_net": "10.77.30.0/24"
+  },
+  "permitted_flows": [
+    {
+      "id": "FW-01",
+      "src": "10.77.30.0/24",
+      "dst": "10.77.20.10",
+      "proto": "tcp",
+      "port": 1514,
+      "purpose": "Wazuh agent encrypted event enrollment"
+    },
+    {
+      "id": "FW-02",
+      "src": "10.77.30.0/24",
+      "dst": "10.77.20.10",
+      "proto": "tcp",
+      "port": 1515,
+      "purpose": "Wazuh agent TLS registration"
+    },
+    {
+      "id": "FW-03",
+      "src": "10.77.10.0/24",
+      "dst": "10.77.20.10",
+      "proto": "tcp",
+      "port": 55000,
+      "purpose": "FastAPI read-only Wazuh REST API v4 polling over TLS"
+    },
+    {
+      "id": "FW-04",
+      "src": "10.77.30.0/24",
+      "dst": "10.77.10.1",
+      "proto": "udp",
+      "port": 123,
+      "purpose": "Lab UTC NTP time synchronization"
+    }
+  ],
+  "prohibited_flows": [
+    "No bridging between 10.77.30.0/24 and production LAN",
+    "No inbound internet exposure",
+    "No outbound connections from 10.77.30.0/24 to public internet"
+  ]
+}

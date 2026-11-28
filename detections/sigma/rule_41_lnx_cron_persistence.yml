@@ -1,0 +1,35 @@
+title: Linux Crontab or /etc/cron.d Modified with Network Fetch Command
+id: 10000000-0000-4000-8000-000000000041
+rule_key: LNX-CRON-PERSIST
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Linux Crontab or /etc/cron.d Modified with Network
+  Fetch Command'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1053/003/
+tags:
+- attack.persistence
+- attack.t1053.003
+- attack.v15
+logsource:
+  product: linux
+  service: cron
+required_fields:
+- EventCode
+- SuspiciousCronEntryFlag
+detection:
+  selection:
+    EventCode: 8004
+    SuspiciousCronEntryFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-LNX-CRON-PERSIST
+  negative: FIXTURE-NEG-LNX-CRON-PERSIST

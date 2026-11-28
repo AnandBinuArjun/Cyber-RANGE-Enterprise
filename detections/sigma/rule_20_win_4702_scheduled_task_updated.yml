@@ -1,0 +1,35 @@
+title: Scheduled Task Modified to Run as SYSTEM (EventID 4702)
+id: 10000000-0000-4000-8000-000000000020
+rule_key: WIN-TASK-4702
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Scheduled Task Modified to Run as SYSTEM (EventID
+  4702)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+tags:
+- attack.privilege_escalation
+- attack.t1053.005
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- EscalatedToSystemFlag
+detection:
+  selection:
+    EventID: 4702
+    EscalatedToSystemFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-TASK-4702
+  negative: FIXTURE-NEG-WIN-TASK-4702

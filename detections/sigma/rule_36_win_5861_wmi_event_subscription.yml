@@ -1,0 +1,35 @@
+title: Permanent WMI Event Consumer Subscription Created (EventID 5861)
+id: 10000000-0000-4000-8000-000000000036
+rule_key: WIN-WMI-5861
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Permanent WMI Event Consumer Subscription Created
+  (EventID 5861)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1546/003/
+tags:
+- attack.persistence
+- attack.t1546.003
+- attack.v15
+logsource:
+  product: windows
+  service: wmi
+required_fields:
+- EventID
+- CommandLineConsumerFlag
+detection:
+  selection:
+    EventID: 5861
+    CommandLineConsumerFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-WMI-5861
+  negative: FIXTURE-NEG-WIN-WMI-5861

@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a defect in the API, dashboard or tooling
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Use a private security advisory.
+        Do not paste secrets, real credentials or personal data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment (OS, Python, Node, Docker)

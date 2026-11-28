@@ -1,0 +1,35 @@
+title: Unusual Internal DNS Query Volume or High-Entropy Subdomain (Zeek)
+id: 10000000-0000-4000-8000-000000000006
+rule_key: NET-ZEEK-DNS
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Unusual Internal DNS Query Volume or High-Entropy
+  Subdomain (Zeek)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1071/004/
+tags:
+- attack.command_and_control
+- attack.t1071.004
+- attack.v15
+logsource:
+  product: zeek
+  service: dns
+required_fields:
+- EventCode
+- query_count_1m
+detection:
+  selection:
+    EventCode: 9002
+    query_count_1m_gte: 120
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: medium
+test_fixtures:
+  positive: FIXTURE-POS-NET-ZEEK-DNS
+  negative: FIXTURE-NEG-NET-ZEEK-DNS

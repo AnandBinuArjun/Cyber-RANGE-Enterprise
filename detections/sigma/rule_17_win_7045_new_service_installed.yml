@@ -1,0 +1,35 @@
+title: Suspicious Windows Service Installed from Non-Standard Path (EventID 7045)
+id: 10000000-0000-4000-8000-000000000017
+rule_key: WIN-SVC-7045
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Suspicious Windows Service Installed from Non-Standard
+  Path (EventID 7045)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1543/003/
+tags:
+- attack.persistence
+- attack.t1543.003
+- attack.v15
+logsource:
+  product: windows
+  service: system
+required_fields:
+- EventID
+- UntrustedServicePath
+detection:
+  selection:
+    EventID: 7045
+    UntrustedServicePath_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SVC-7045
+  negative: FIXTURE-NEG-WIN-SVC-7045

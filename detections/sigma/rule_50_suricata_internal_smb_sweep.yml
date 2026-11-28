@@ -1,0 +1,35 @@
+title: Suricata Internal East-West SMB Port 445 Sweep Across Target Subnet
+id: 10000000-0000-4000-8000-000000000050
+rule_key: NET-SURICATA-SMB-SCAN
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Suricata Internal East-West SMB Port 445 Sweep Across
+  Target Subnet'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1046/
+tags:
+- attack.discovery
+- attack.t1046
+- attack.v15
+logsource:
+  product: suricata
+  service: eve
+required_fields:
+- EventCode
+- UniqueInternalTargets1m
+detection:
+  selection:
+    EventCode: 9010
+    UniqueInternalTargets1m_gte: 10
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-NET-SURICATA-SMB-SCAN
+  negative: FIXTURE-NEG-NET-SURICATA-SMB-SCAN

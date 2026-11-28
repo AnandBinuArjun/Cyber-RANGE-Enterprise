@@ -1,0 +1,42 @@
+{
+  "domain_dns": "lab.example.test",
+  "netbios_name": "LAB",
+  "forest_functional_level": "Windows2016Forest",
+  "synthetic_only": true,
+  "organizational_units": [
+    "OU=LabAdmins,DC=lab,DC=example,DC=test",
+    "OU=LabUsers,DC=lab,DC=example,DC=test",
+    "OU=LabServiceAccounts,DC=lab,DC=example,DC=test",
+    "OU=LabWorkstations,DC=lab,DC=example,DC=test"
+  ],
+  "baseline_privileged_groups": {
+    "Domain Admins": [
+      "adm_lab_breakglass"
+    ],
+    "Enterprise Admins": [
+      "adm_lab_breakglass"
+    ]
+  },
+  "synthetic_test_identities": [
+    {
+      "samAccountName": "adm_lab_breakglass",
+      "ou": "OU=LabAdmins",
+      "tier": 0
+    },
+    {
+      "samAccountName": "analyst_01",
+      "ou": "OU=LabUsers",
+      "tier": 2
+    },
+    {
+      "samAccountName": "temp_contractor",
+      "ou": "OU=LabUsers",
+      "tier": 2
+    },
+    {
+      "samAccountName": "svc_sql_test",
+      "ou": "OU=LabServiceAccounts",
+      "tier": 1
+    }
+  ]
+}

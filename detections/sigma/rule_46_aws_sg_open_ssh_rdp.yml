@@ -1,0 +1,35 @@
+title: AWS Security Group Ingress Opened to 0.0.0.0/0 on Port 22 or 3389
+id: 10000000-0000-4000-8000-000000000046
+rule_key: CLOUD-AWS-SG-INGRESS
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] AWS Security Group Ingress Opened to 0.0.0.0/0 on
+  Port 22 or 3389'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1562/007/
+tags:
+- attack.defense_evasion
+- attack.t1562.007
+- attack.v15
+logsource:
+  product: aws
+  service: cloudtrail
+required_fields:
+- EventCode
+- WorldOpenManagementPortFlag
+detection:
+  selection:
+    EventCode: 9006
+    WorldOpenManagementPortFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-CLOUD-AWS-SG-INGRESS
+  negative: FIXTURE-NEG-CLOUD-AWS-SG-INGRESS

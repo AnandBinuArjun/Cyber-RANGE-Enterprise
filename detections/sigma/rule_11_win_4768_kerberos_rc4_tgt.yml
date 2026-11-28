@@ -1,0 +1,35 @@
+title: Kerberos TGT Requested with Weak RC4 Encryption (EventID 4768)
+id: 10000000-0000-4000-8000-000000000011
+rule_key: WIN-KRB-4768
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Kerberos TGT Requested with Weak RC4 Encryption
+  (EventID 4768)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1558/001/
+tags:
+- attack.credential_access
+- attack.t1558.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- WeakEncTypeFlag
+detection:
+  selection:
+    EventID: 4768
+    WeakEncTypeFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-KRB-4768
+  negative: FIXTURE-NEG-WIN-KRB-4768

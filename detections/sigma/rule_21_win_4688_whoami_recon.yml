@@ -1,0 +1,35 @@
+title: Rapid Identity and Network Discovery Command Sequence (EventID 4688)
+id: 10000000-0000-4000-8000-000000000021
+rule_key: WIN-PROC-4688
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Rapid Identity and Network Discovery Command Sequence
+  (EventID 4688)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1033/
+tags:
+- attack.discovery
+- attack.t1033
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- ReconBurstCount
+detection:
+  selection:
+    EventID: 4688
+    ReconBurstCount_gte: 4
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: medium
+test_fixtures:
+  positive: FIXTURE-POS-WIN-PROC-4688
+  negative: FIXTURE-NEG-WIN-PROC-4688

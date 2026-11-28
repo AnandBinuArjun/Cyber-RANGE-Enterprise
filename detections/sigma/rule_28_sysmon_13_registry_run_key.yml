@@ -1,0 +1,35 @@
+title: Registry Run/RunOnce Persistence Value Modified (Sysmon EventID 13)
+id: 10000000-0000-4000-8000-000000000028
+rule_key: WIN-SYSMON-13-RUNKEY
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Registry Run/RunOnce Persistence Value Modified
+  (Sysmon EventID 13)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1547/001/
+tags:
+- attack.persistence
+- attack.t1547.001
+- attack.v15
+logsource:
+  product: windows
+  service: sysmon
+required_fields:
+- EventID
+- RunKeyModifiedFlag
+detection:
+  selection:
+    EventID: 13
+    RunKeyModifiedFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SYSMON-13-RUNKEY
+  negative: FIXTURE-NEG-WIN-SYSMON-13-RUNKEY

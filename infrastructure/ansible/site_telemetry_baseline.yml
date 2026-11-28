@@ -1,0 +1,15 @@
+---
+# CyberRange Enterprise — Authorised Lab Endpoint Audit & Wazuh Agent Baseline
+# WARNING: For isolated lab VMs (10.77.30.0/24) only. Check mode (--check) recommended first.
+- name: Configure isolated lab Linux & Windows telemetry prerequisites
+  hosts: lab_targets
+  gather_facts: true
+  vars:
+    wazuh_manager_ip: "10.77.20.10"
+    ntp_server: "10.77.10.1"
+  tasks:
+    - name: Verify target host IPv4 resides strictly in 10.77.30.0/24 target subnet
+      ansible.builtin.assert:
+        that:
+          - ansible_default_ipv4.address is match("^10\.77\.30\.")
+        fail_msg: "ABORT: Host IP is outside the authorised 10.77.30.0/24 lab target network."

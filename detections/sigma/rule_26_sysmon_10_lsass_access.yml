@@ -1,0 +1,35 @@
+title: Suspicious Process Handle Access to LSASS Memory (Sysmon EventID 10)
+id: 10000000-0000-4000-8000-000000000026
+rule_key: WIN-SYSMON-10-LSASS
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Suspicious Process Handle Access to LSASS Memory
+  (Sysmon EventID 10)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+tags:
+- attack.credential_access
+- attack.t1003.001
+- attack.v15
+logsource:
+  product: windows
+  service: sysmon
+required_fields:
+- EventID
+- LsassReadAccessFlag
+detection:
+  selection:
+    EventID: 10
+    LsassReadAccessFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SYSMON-10-LSASS
+  negative: FIXTURE-NEG-WIN-SYSMON-10-LSASS

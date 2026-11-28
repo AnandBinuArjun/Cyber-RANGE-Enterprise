@@ -1,0 +1,35 @@
+title: Azure Subscription Owner or User Access Administrator Role Assigned
+id: 10000000-0000-4000-8000-000000000047
+rule_key: CLOUD-AZURE-OWNER-ASSIGN
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Azure Subscription Owner or User Access Administrator
+  Role Assigned'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1098/003/
+tags:
+- attack.persistence
+- attack.t1098.003
+- attack.v15
+logsource:
+  product: azure
+  service: activitylogs
+required_fields:
+- EventCode
+- UnapprovedOwnerAssignmentFlag
+detection:
+  selection:
+    EventCode: 9007
+    UnapprovedOwnerAssignmentFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-CLOUD-AZURE-OWNER-ASSIGN
+  negative: FIXTURE-NEG-CLOUD-AZURE-OWNER-ASSIGN

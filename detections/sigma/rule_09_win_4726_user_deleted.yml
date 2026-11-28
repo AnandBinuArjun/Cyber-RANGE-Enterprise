@@ -1,0 +1,35 @@
+title: User Account Deleted After Short Lifespan (EventID 4726)
+id: 10000000-0000-4000-8000-000000000009
+rule_key: WIN-IAM-4726
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] User Account Deleted After Short Lifespan (EventID
+  4726)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1531/
+tags:
+- attack.impact
+- attack.t1531
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- RapidDeleteFlag
+detection:
+  selection:
+    EventID: 4726
+    RapidDeleteFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: medium
+test_fixtures:
+  positive: FIXTURE-POS-WIN-IAM-4726
+  negative: FIXTURE-NEG-WIN-IAM-4726

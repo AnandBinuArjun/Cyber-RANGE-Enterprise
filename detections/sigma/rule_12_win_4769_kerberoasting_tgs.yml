@@ -1,0 +1,35 @@
+title: Anomalous Volume of RC4 Kerberos TGS Service Ticket Requests (EventID 4769)
+id: 10000000-0000-4000-8000-000000000012
+rule_key: WIN-KRB-4769
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Anomalous Volume of RC4 Kerberos TGS Service Ticket
+  Requests (EventID 4769)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1558/003/
+tags:
+- attack.credential_access
+- attack.t1558.003
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- Rc4TicketCount5m
+detection:
+  selection:
+    EventID: 4769
+    Rc4TicketCount5m_gte: 10
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-KRB-4769
+  negative: FIXTURE-NEG-WIN-KRB-4769

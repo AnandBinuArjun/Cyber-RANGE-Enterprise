@@ -1,0 +1,23 @@
+{
+  "name": "@cyberrange/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CyberRange Enterprise UI/UX Pro Max SOC Command Center & Typed API Client",
+  "author": "Anand Binu Arjun (https://abarjun.online)",
+  "homepage": "https://abarjun.online",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test:contracts": "node ../../tests/unit/verify_frontend_contracts.mjs"
+  },
+  "dependencies": {
+    "next": "15.2.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.2"
+  }
+}

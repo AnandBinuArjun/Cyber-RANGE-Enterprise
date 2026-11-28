@@ -1,0 +1,35 @@
+title: Unapproved Active Directory Group Policy Object Modified (EventID 5136)
+id: 10000000-0000-4000-8000-000000000033
+rule_key: WIN-GPO-5136
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Unapproved Active Directory Group Policy Object
+  Modified (EventID 5136)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1484/001/
+tags:
+- attack.defense_evasion
+- attack.t1484.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- UnapprovedGpoEditFlag
+detection:
+  selection:
+    EventID: 5136
+    UnapprovedGpoEditFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-GPO-5136
+  negative: FIXTURE-NEG-WIN-GPO-5136

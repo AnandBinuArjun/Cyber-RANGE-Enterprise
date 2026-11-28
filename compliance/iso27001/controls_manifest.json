@@ -1,0 +1,30 @@
+{
+  "framework": "iso27001",
+  "disclaimer": "DISCLAIMER: These records represent engineering control-to-evidence mappings within the authorised CyberRange Enterprise validation lab. They do NOT constitute an accredited ISO/IEC 27001, NIST, NCSC CAF, or Cyber Essentials certification claim.",
+  "controls": [
+    {
+      "framework": "iso27001",
+      "control_key": "A.5.15",
+      "control_title": "Access Control (OIDC & Lab-Scoped RBAC)",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/auth.py",
+      "verification_test": "tests/unit/test_rbac_and_oidc.py::test_role_matrix_enforcement_across_endpoints"
+    },
+    {
+      "framework": "iso27001",
+      "control_key": "A.5.3",
+      "control_title": "Segregation of Duties (No Self-Approval on Response Actions)",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/main.py",
+      "verification_test": "tests/security/test_threat_model.py::test_action_safety_lifecycle_self_approval_replay_and_expiry"
+    },
+    {
+      "framework": "iso27001",
+      "control_key": "A.8.15",
+      "control_title": "Logging and Monitoring (Structured Redacted UTC Logs & Append-Only Audit)",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/logging_utils.py",
+      "verification_test": "tests/unit/test_health_and_config.py::test_structured_logger_redacts_secrets_and_bearer_tokens"
+    }
+  ]
+}

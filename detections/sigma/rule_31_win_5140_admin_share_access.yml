@@ -1,0 +1,36 @@
+title: Remote Administrative Share (ADMIN$/C$) Access by Non-Admin Account (EventID
+  5140)
+id: 10000000-0000-4000-8000-000000000031
+rule_key: WIN-SMB-5140
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Remote Administrative Share (ADMIN$/C$) Access by
+  Non-Admin Account (EventID 5140)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1021/002/
+tags:
+- attack.lateral_movement
+- attack.t1021.002
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- AdminShareAnomalyFlag
+detection:
+  selection:
+    EventID: 5140
+    AdminShareAnomalyFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SMB-5140
+  negative: FIXTURE-NEG-WIN-SMB-5140

@@ -1,0 +1,36 @@
+title: Process Querying Known Lab Sinkhole or High-Entropy Domain (Sysmon EventID
+  22)
+id: 10000000-0000-4000-8000-000000000030
+rule_key: WIN-SYSMON-22-DNS
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Process Querying Known Lab Sinkhole or High-Entropy
+  Domain (Sysmon EventID 22)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1071/004/
+tags:
+- attack.command_and_control
+- attack.t1071.004
+- attack.v15
+logsource:
+  product: windows
+  service: sysmon
+required_fields:
+- EventID
+- SinkholeQueryFlag
+detection:
+  selection:
+    EventID: 22
+    SinkholeQueryFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SYSMON-22-DNS
+  negative: FIXTURE-NEG-WIN-SYSMON-22-DNS

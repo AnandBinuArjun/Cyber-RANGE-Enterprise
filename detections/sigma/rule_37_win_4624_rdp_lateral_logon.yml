@@ -1,0 +1,35 @@
+title: Anomalous Internal RDP Logon Type 10 from Workstation Subnet (EventID 4624)
+id: 10000000-0000-4000-8000-000000000037
+rule_key: WIN-RDP-4624-TYPE10
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Anomalous Internal RDP Logon Type 10 from Workstation
+  Subnet (EventID 4624)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1021/001/
+tags:
+- attack.lateral_movement
+- attack.t1021.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- WorkstationToServerRdpFlag
+detection:
+  selection:
+    EventID: 4624
+    WorkstationToServerRdpFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-RDP-4624-TYPE10
+  negative: FIXTURE-NEG-WIN-RDP-4624-TYPE10

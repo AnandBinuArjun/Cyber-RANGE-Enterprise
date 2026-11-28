@@ -1,0 +1,35 @@
+title: Executable or Script Dropped in Windows Startup Folder (Sysmon EventID 11)
+id: 10000000-0000-4000-8000-000000000027
+rule_key: WIN-SYSMON-11-STARTUP
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Executable or Script Dropped in Windows Startup
+  Folder (Sysmon EventID 11)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1547/001/
+tags:
+- attack.persistence
+- attack.t1547.001
+- attack.v15
+logsource:
+  product: windows
+  service: sysmon
+required_fields:
+- EventID
+- StartupFolderDropFlag
+detection:
+  selection:
+    EventID: 11
+    StartupFolderDropFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SYSMON-11-STARTUP
+  negative: FIXTURE-NEG-WIN-SYSMON-11-STARTUP

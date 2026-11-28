@@ -1,0 +1,1102 @@
+[
+  {
+    "fixture_id": "FIXTURE-POS-WIN-AUTH-4625",
+    "rule_key": "WIN-AUTH-4625",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4625,
+      "FailedCount": 8,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-AUTH-4625"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-AUTH-4625",
+    "rule_key": "WIN-AUTH-4625",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4625,
+      "FailedCount": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-AUTH-4625"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-IAM-4728",
+    "rule_key": "WIN-IAM-4728",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4728,
+      "PrivilegedGroupMatch": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-IAM-4728"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-IAM-4728",
+    "rule_key": "WIN-IAM-4728",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4728,
+      "PrivilegedGroupMatch": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-IAM-4728"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-EXEC-4104",
+    "rule_key": "WIN-EXEC-4104",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4104,
+      "EncodedScore": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-EXEC-4104"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-EXEC-4104",
+    "rule_key": "WIN-EXEC-4104",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4104,
+      "EncodedScore": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-EXEC-4104"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-AUDIT-4719",
+    "rule_key": "WIN-AUDIT-4719",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4719,
+      "PolicyRemovedFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-AUDIT-4719"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-AUDIT-4719",
+    "rule_key": "WIN-AUDIT-4719",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4719,
+      "PolicyRemovedFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-AUDIT-4719"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-IAM-DRIFT",
+    "rule_key": "CLOUD-IAM-DRIFT",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9001,
+      "WildcardActionCount": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-IAM-DRIFT"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-IAM-DRIFT",
+    "rule_key": "CLOUD-IAM-DRIFT",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9001,
+      "WildcardActionCount": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-IAM-DRIFT"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-NET-ZEEK-DNS",
+    "rule_key": "NET-ZEEK-DNS",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9002,
+      "query_count_1m": 185,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for NET-ZEEK-DNS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-NET-ZEEK-DNS",
+    "rule_key": "NET-ZEEK-DNS",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9002,
+      "query_count_1m": 12,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for NET-ZEEK-DNS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-IAM-4732",
+    "rule_key": "WIN-IAM-4732",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4732,
+      "IsAdminGroup": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-IAM-4732"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-IAM-4732",
+    "rule_key": "WIN-IAM-4732",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4732,
+      "IsAdminGroup": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-IAM-4732"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-IAM-4720",
+    "rule_key": "WIN-IAM-4720",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4720,
+      "OutsideChangeWindow": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-IAM-4720"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-IAM-4720",
+    "rule_key": "WIN-IAM-4720",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4720,
+      "OutsideChangeWindow": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-IAM-4720"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-IAM-4726",
+    "rule_key": "WIN-IAM-4726",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4726,
+      "RapidDeleteFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-IAM-4726"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-IAM-4726",
+    "rule_key": "WIN-IAM-4726",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4726,
+      "RapidDeleteFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-IAM-4726"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-IAM-4740",
+    "rule_key": "WIN-IAM-4740",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4740,
+      "LockoutCount5m": 5,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-IAM-4740"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-IAM-4740",
+    "rule_key": "WIN-IAM-4740",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4740,
+      "LockoutCount5m": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-IAM-4740"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-KRB-4768",
+    "rule_key": "WIN-KRB-4768",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4768,
+      "WeakEncTypeFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-KRB-4768"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-KRB-4768",
+    "rule_key": "WIN-KRB-4768",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4768,
+      "WeakEncTypeFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-KRB-4768"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-KRB-4769",
+    "rule_key": "WIN-KRB-4769",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4769,
+      "Rc4TicketCount5m": 24,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-KRB-4769"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-KRB-4769",
+    "rule_key": "WIN-KRB-4769",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4769,
+      "Rc4TicketCount5m": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-KRB-4769"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-KRB-4771",
+    "rule_key": "WIN-KRB-4771",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4771,
+      "FailureCount5m": 11,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-KRB-4771"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-KRB-4771",
+    "rule_key": "WIN-KRB-4771",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4771,
+      "FailureCount5m": 2,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-KRB-4771"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-AUTH-4776",
+    "rule_key": "WIN-AUTH-4776",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4776,
+      "NtlmFailures5m": 15,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-AUTH-4776"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-AUTH-4776",
+    "rule_key": "WIN-AUTH-4776",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4776,
+      "NtlmFailures5m": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-AUTH-4776"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-LOG-1102",
+    "rule_key": "WIN-LOG-1102",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 1102,
+      "LogClearedFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-LOG-1102"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-LOG-1102",
+    "rule_key": "WIN-LOG-1102",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 1102,
+      "LogClearedFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-LOG-1102"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-LOG-104",
+    "rule_key": "WIN-LOG-104",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 104,
+      "LogClearedFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-LOG-104"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-LOG-104",
+    "rule_key": "WIN-LOG-104",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 104,
+      "LogClearedFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-LOG-104"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SVC-7045",
+    "rule_key": "WIN-SVC-7045",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 7045,
+      "UntrustedServicePath": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SVC-7045"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SVC-7045",
+    "rule_key": "WIN-SVC-7045",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 7045,
+      "UntrustedServicePath": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SVC-7045"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SVC-4697",
+    "rule_key": "WIN-SVC-4697",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4697,
+      "WritablePathFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SVC-4697"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SVC-4697",
+    "rule_key": "WIN-SVC-4697",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4697,
+      "WritablePathFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SVC-4697"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-TASK-4698",
+    "rule_key": "WIN-TASK-4698",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4698,
+      "ScriptInterpreterFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-TASK-4698"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-TASK-4698",
+    "rule_key": "WIN-TASK-4698",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4698,
+      "ScriptInterpreterFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-TASK-4698"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-TASK-4702",
+    "rule_key": "WIN-TASK-4702",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4702,
+      "EscalatedToSystemFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-TASK-4702"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-TASK-4702",
+    "rule_key": "WIN-TASK-4702",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4702,
+      "EscalatedToSystemFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-TASK-4702"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-PROC-4688",
+    "rule_key": "WIN-PROC-4688",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4688,
+      "ReconBurstCount": 6,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-PROC-4688"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-PROC-4688",
+    "rule_key": "WIN-PROC-4688",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4688,
+      "ReconBurstCount": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-PROC-4688"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-01-LOLBIN",
+    "rule_key": "WIN-SYSMON-01-LOLBIN",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 1,
+      "LolbinArgFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-01-LOLBIN"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-01-LOLBIN",
+    "rule_key": "WIN-SYSMON-01-LOLBIN",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 1,
+      "LolbinArgFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-01-LOLBIN"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-03-EGRESS",
+    "rule_key": "WIN-SYSMON-03-EGRESS",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 3,
+      "InterpreterSocketFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-03-EGRESS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-03-EGRESS",
+    "rule_key": "WIN-SYSMON-03-EGRESS",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 3,
+      "InterpreterSocketFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-03-EGRESS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-07-UNSIGNED-DLL",
+    "rule_key": "WIN-SYSMON-07-UNSIGNED-DLL",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 7,
+      "UnsignedUserDirDll": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-07-UNSIGNED-DLL"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-07-UNSIGNED-DLL",
+    "rule_key": "WIN-SYSMON-07-UNSIGNED-DLL",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 7,
+      "UnsignedUserDirDll": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-07-UNSIGNED-DLL"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-08-CREATETHREAD",
+    "rule_key": "WIN-SYSMON-08-CREATETHREAD",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 8,
+      "UntrustedSourceProcess": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-08-CREATETHREAD"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-08-CREATETHREAD",
+    "rule_key": "WIN-SYSMON-08-CREATETHREAD",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 8,
+      "UntrustedSourceProcess": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-08-CREATETHREAD"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-10-LSASS",
+    "rule_key": "WIN-SYSMON-10-LSASS",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 10,
+      "LsassReadAccessFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-10-LSASS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-10-LSASS",
+    "rule_key": "WIN-SYSMON-10-LSASS",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 10,
+      "LsassReadAccessFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-10-LSASS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-11-STARTUP",
+    "rule_key": "WIN-SYSMON-11-STARTUP",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 11,
+      "StartupFolderDropFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-11-STARTUP"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-11-STARTUP",
+    "rule_key": "WIN-SYSMON-11-STARTUP",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 11,
+      "StartupFolderDropFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-11-STARTUP"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-13-RUNKEY",
+    "rule_key": "WIN-SYSMON-13-RUNKEY",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 13,
+      "RunKeyModifiedFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-13-RUNKEY"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-13-RUNKEY",
+    "rule_key": "WIN-SYSMON-13-RUNKEY",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 13,
+      "RunKeyModifiedFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-13-RUNKEY"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-15-ADS",
+    "rule_key": "WIN-SYSMON-15-ADS",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 15,
+      "ExecutableAdsFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-15-ADS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-15-ADS",
+    "rule_key": "WIN-SYSMON-15-ADS",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 15,
+      "ExecutableAdsFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-15-ADS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SYSMON-22-DNS",
+    "rule_key": "WIN-SYSMON-22-DNS",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 22,
+      "SinkholeQueryFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SYSMON-22-DNS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SYSMON-22-DNS",
+    "rule_key": "WIN-SYSMON-22-DNS",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 22,
+      "SinkholeQueryFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SYSMON-22-DNS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-SMB-5140",
+    "rule_key": "WIN-SMB-5140",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 5140,
+      "AdminShareAnomalyFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-SMB-5140"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-SMB-5140",
+    "rule_key": "WIN-SMB-5140",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 5140,
+      "AdminShareAnomalyFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-SMB-5140"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-AD-4662-DCSYNC",
+    "rule_key": "WIN-AD-4662-DCSYNC",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4662,
+      "NonDcReplicationFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-AD-4662-DCSYNC"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-AD-4662-DCSYNC",
+    "rule_key": "WIN-AD-4662-DCSYNC",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4662,
+      "NonDcReplicationFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-AD-4662-DCSYNC"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-GPO-5136",
+    "rule_key": "WIN-GPO-5136",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 5136,
+      "UnapprovedGpoEditFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-GPO-5136"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-GPO-5136",
+    "rule_key": "WIN-GPO-5136",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 5136,
+      "UnapprovedGpoEditFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-GPO-5136"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-DEFENDER-5001",
+    "rule_key": "WIN-DEFENDER-5001",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 5001,
+      "RealtimeDisabledFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-DEFENDER-5001"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-DEFENDER-5001",
+    "rule_key": "WIN-DEFENDER-5001",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 5001,
+      "RealtimeDisabledFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-DEFENDER-5001"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-FIREWALL-4950",
+    "rule_key": "WIN-FIREWALL-4950",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4950,
+      "PermissiveRuleFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-FIREWALL-4950"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-FIREWALL-4950",
+    "rule_key": "WIN-FIREWALL-4950",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4950,
+      "PermissiveRuleFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-FIREWALL-4950"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-WMI-5861",
+    "rule_key": "WIN-WMI-5861",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 5861,
+      "CommandLineConsumerFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-WMI-5861"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-WMI-5861",
+    "rule_key": "WIN-WMI-5861",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 5861,
+      "CommandLineConsumerFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-WMI-5861"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-WIN-RDP-4624-TYPE10",
+    "rule_key": "WIN-RDP-4624-TYPE10",
+    "expected_match": true,
+    "event_payload": {
+      "EventID": 4624,
+      "WorkstationToServerRdpFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for WIN-RDP-4624-TYPE10"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-WIN-RDP-4624-TYPE10",
+    "rule_key": "WIN-RDP-4624-TYPE10",
+    "expected_match": false,
+    "event_payload": {
+      "EventID": 4624,
+      "WorkstationToServerRdpFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for WIN-RDP-4624-TYPE10"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-LNX-SSH-BRUTE",
+    "rule_key": "LNX-SSH-BRUTE",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 8001,
+      "SshFailedCount5m": 10,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for LNX-SSH-BRUTE"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-LNX-SSH-BRUTE",
+    "rule_key": "LNX-SSH-BRUTE",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 8001,
+      "SshFailedCount5m": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for LNX-SSH-BRUTE"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-LNX-SUDO-ESC",
+    "rule_key": "LNX-SUDO-ESC",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 8002,
+      "SudoViolationCount": 4,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for LNX-SUDO-ESC"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-LNX-SUDO-ESC",
+    "rule_key": "LNX-SUDO-ESC",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 8002,
+      "SudoViolationCount": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for LNX-SUDO-ESC"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-LNX-AUDITD-SHADOW",
+    "rule_key": "LNX-AUDITD-SHADOW",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 8003,
+      "ShadowReadAnomalyFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for LNX-AUDITD-SHADOW"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-LNX-AUDITD-SHADOW",
+    "rule_key": "LNX-AUDITD-SHADOW",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 8003,
+      "ShadowReadAnomalyFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for LNX-AUDITD-SHADOW"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-LNX-CRON-PERSIST",
+    "rule_key": "LNX-CRON-PERSIST",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 8004,
+      "SuspiciousCronEntryFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for LNX-CRON-PERSIST"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-LNX-CRON-PERSIST",
+    "rule_key": "LNX-CRON-PERSIST",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 8004,
+      "SuspiciousCronEntryFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for LNX-CRON-PERSIST"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-LNX-KERNEL-INSMOD",
+    "rule_key": "LNX-KERNEL-INSMOD",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 8005,
+      "UnsignedLkmFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for LNX-KERNEL-INSMOD"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-LNX-KERNEL-INSMOD",
+    "rule_key": "LNX-KERNEL-INSMOD",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 8005,
+      "UnsignedLkmFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for LNX-KERNEL-INSMOD"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-AWS-CLOUDTRAIL-STOP",
+    "rule_key": "CLOUD-AWS-CLOUDTRAIL-STOP",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9003,
+      "TrailStoppedFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-AWS-CLOUDTRAIL-STOP"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-AWS-CLOUDTRAIL-STOP",
+    "rule_key": "CLOUD-AWS-CLOUDTRAIL-STOP",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9003,
+      "TrailStoppedFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-AWS-CLOUDTRAIL-STOP"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-AWS-S3-PUBLIC",
+    "rule_key": "CLOUD-AWS-S3-PUBLIC",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9004,
+      "PublicBucketExposureFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-AWS-S3-PUBLIC"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-AWS-S3-PUBLIC",
+    "rule_key": "CLOUD-AWS-S3-PUBLIC",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9004,
+      "PublicBucketExposureFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-AWS-S3-PUBLIC"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-AWS-ROOT-CONSOLE",
+    "rule_key": "CLOUD-AWS-ROOT-CONSOLE",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9005,
+      "RootIdentityActivityFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-AWS-ROOT-CONSOLE"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-AWS-ROOT-CONSOLE",
+    "rule_key": "CLOUD-AWS-ROOT-CONSOLE",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9005,
+      "RootIdentityActivityFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-AWS-ROOT-CONSOLE"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-AWS-SG-INGRESS",
+    "rule_key": "CLOUD-AWS-SG-INGRESS",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9006,
+      "WorldOpenManagementPortFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-AWS-SG-INGRESS"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-AWS-SG-INGRESS",
+    "rule_key": "CLOUD-AWS-SG-INGRESS",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9006,
+      "WorldOpenManagementPortFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-AWS-SG-INGRESS"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-AZURE-OWNER-ASSIGN",
+    "rule_key": "CLOUD-AZURE-OWNER-ASSIGN",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9007,
+      "UnapprovedOwnerAssignmentFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-AZURE-OWNER-ASSIGN"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-AZURE-OWNER-ASSIGN",
+    "rule_key": "CLOUD-AZURE-OWNER-ASSIGN",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9007,
+      "UnapprovedOwnerAssignmentFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-AZURE-OWNER-ASSIGN"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-CLOUD-ENTRA-APP-SECRET",
+    "rule_key": "CLOUD-ENTRA-APP-SECRET",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9008,
+      "CredentialAddedToHighPrivAppFlag": 1,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for CLOUD-ENTRA-APP-SECRET"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-CLOUD-ENTRA-APP-SECRET",
+    "rule_key": "CLOUD-ENTRA-APP-SECRET",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9008,
+      "CredentialAddedToHighPrivAppFlag": 0,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for CLOUD-ENTRA-APP-SECRET"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-NET-ZEEK-BEACON",
+    "rule_key": "NET-ZEEK-BEACON",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9009,
+      "PeriodicBeaconConfidencePct": 94,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for NET-ZEEK-BEACON"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-NET-ZEEK-BEACON",
+    "rule_key": "NET-ZEEK-BEACON",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9009,
+      "PeriodicBeaconConfidencePct": 20,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for NET-ZEEK-BEACON"
+  },
+  {
+    "fixture_id": "FIXTURE-POS-NET-SURICATA-SMB-SCAN",
+    "rule_key": "NET-SURICATA-SMB-SCAN",
+    "expected_match": true,
+    "event_payload": {
+      "EventCode": 9010,
+      "UniqueInternalTargets1m": 18,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Positive validation event for NET-SURICATA-SMB-SCAN"
+  },
+  {
+    "fixture_id": "FIXTURE-NEG-NET-SURICATA-SMB-SCAN",
+    "rule_key": "NET-SURICATA-SMB-SCAN",
+    "expected_match": false,
+    "event_payload": {
+      "EventCode": 9010,
+      "UniqueInternalTargets1m": 2,
+      "hostname": "win01.lab.example.test"
+    },
+    "description": "[FIXTURE] Negative baseline event for NET-SURICATA-SMB-SCAN"
+  }
+]

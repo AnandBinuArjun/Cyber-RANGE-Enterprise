@@ -1,0 +1,35 @@
+title: Multiple Active Directory Account Lockouts (EventID 4740)
+id: 10000000-0000-4000-8000-000000000010
+rule_key: WIN-IAM-4740
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Multiple Active Directory Account Lockouts (EventID
+  4740)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1110/003/
+tags:
+- attack.credential_access
+- attack.t1110.003
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- LockoutCount5m
+detection:
+  selection:
+    EventID: 4740
+    LockoutCount5m_gte: 3
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-IAM-4740
+  negative: FIXTURE-NEG-WIN-IAM-4740

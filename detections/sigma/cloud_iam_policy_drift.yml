@@ -1,0 +1,34 @@
+title: Cloud IAM Policy Wildcard Privilege Drift
+id: 10000000-0000-4000-8000-000000000005
+rule_key: CLOUD-IAM-DRIFT
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Cloud IAM Policy Wildcard Privilege Drift'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1098/001/
+tags:
+- attack.persistence
+- attack.t1098.001
+- attack.v15
+logsource:
+  product: aws
+  service: cloudtrail
+required_fields:
+- EventCode
+- WildcardActionCount
+detection:
+  selection:
+    EventCode: 9001
+    WildcardActionCount_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-CLOUD-IAM-DRIFT
+  negative: FIXTURE-NEG-CLOUD-IAM-DRIFT

@@ -1,0 +1,35 @@
+title: CreateRemoteThread Detected into System Process (Sysmon EventID 8)
+id: 10000000-0000-4000-8000-000000000025
+rule_key: WIN-SYSMON-08-CREATETHREAD
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] CreateRemoteThread Detected into System Process
+  (Sysmon EventID 8)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1055/
+tags:
+- attack.privilege_escalation
+- attack.t1055
+- attack.v15
+logsource:
+  product: windows
+  service: sysmon
+required_fields:
+- EventID
+- UntrustedSourceProcess
+detection:
+  selection:
+    EventID: 8
+    UntrustedSourceProcess_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-WIN-SYSMON-08-CREATETHREAD
+  negative: FIXTURE-NEG-WIN-SYSMON-08-CREATETHREAD

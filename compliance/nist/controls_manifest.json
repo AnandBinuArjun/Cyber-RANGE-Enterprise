@@ -1,0 +1,22 @@
+{
+  "framework": "nist",
+  "disclaimer": "DISCLAIMER: These records represent engineering control-to-evidence mappings within the authorised CyberRange Enterprise validation lab. They do NOT constitute an accredited ISO/IEC 27001, NIST, NCSC CAF, or Cyber Essentials certification claim.",
+  "controls": [
+    {
+      "framework": "nist",
+      "control_key": "DE.CM-01",
+      "control_title": "Networks and Network Services Monitored (Zeek/Suricata & Wazuh)",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "security/network/zeek_suricata_correlator.py",
+      "verification_test": "tests/unit/test_phases_1_to_5.py::test_phase3_network_correlation_and_cloud_drift"
+    },
+    {
+      "framework": "nist",
+      "control_key": "RS.MA-02",
+      "control_title": "Incident Reports Triaged and Validated (Forensic SHA-256 Custody)",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "forensics/manifest.py",
+      "verification_test": "tests/security/test_threat_model.py::test_case_optimistic_concurrency_and_evidence_sha256_custody"
+    }
+  ]
+}

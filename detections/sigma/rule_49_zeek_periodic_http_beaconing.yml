@@ -1,0 +1,35 @@
+title: Zeek Periodic Outbound Connection Beaconing Pattern Detected
+id: 10000000-0000-4000-8000-000000000049
+rule_key: NET-ZEEK-BEACON
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Zeek Periodic Outbound Connection Beaconing Pattern
+  Detected'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1071/001/
+tags:
+- attack.command_and_control
+- attack.t1071.001
+- attack.v15
+logsource:
+  product: zeek
+  service: conn
+required_fields:
+- EventCode
+- PeriodicBeaconConfidencePct
+detection:
+  selection:
+    EventCode: 9009
+    PeriodicBeaconConfidencePct_gte: 85
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-NET-ZEEK-BEACON
+  negative: FIXTURE-NEG-NET-ZEEK-BEACON

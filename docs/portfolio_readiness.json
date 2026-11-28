@@ -1,0 +1,97 @@
+{
+  "note": "Percent counts only 'complete' items. Fixture-validated items are reported separately and are not counted as complete.",
+  "total": 14,
+  "summary": {
+    "complete": 3,
+    "fixture": 5,
+    "partial": 4,
+    "not_started": 2
+  },
+  "percent_complete": 21,
+  "items": [
+    {
+      "id": 1,
+      "title": "Deploy a reproducible enterprise lab",
+      "status": "partial",
+      "evidence": "Compose, Ansible, firewall and AD manifests are authored. Nothing has been deployed; host resources are below LAB_SETUP.md guidance and Docker is not installed on the build host."
+    },
+    {
+      "id": 2,
+      "title": "Integrate real SIEM and endpoint telemetry",
+      "status": "not_started",
+      "evidence": "Wazuh adapter is tested against a mock transport only. No manager or enrolled endpoint exists."
+    },
+    {
+      "id": 3,
+      "title": "Publish 50 validated detection rules",
+      "status": "fixture",
+      "evidence": "50 Sigma rules with SPL and KQL translations; validated on 100 self-authored synthetic fixtures only."
+    },
+    {
+      "id": 4,
+      "title": "Document 12 incident investigation scenarios",
+      "status": "fixture",
+      "evidence": "12 sanitised reports in investigations/, all labelled [FIXTURE]."
+    },
+    {
+      "id": 5,
+      "title": "Create 10 incident response playbooks",
+      "status": "fixture",
+      "evidence": "10 allow-listed playbooks in automation/soar/; execution changes fixture state only."
+    },
+    {
+      "id": 6,
+      "title": "Publish 5 threat hunting reports",
+      "status": "fixture",
+      "evidence": "5 hunt reports in investigations/ using synthetic fixtures."
+    },
+    {
+      "id": 7,
+      "title": "Demonstrate AWS and Azure security controls",
+      "status": "partial",
+      "evidence": "Read-only drift detector tested on fixtures; Terraform is plan-only. No cloud account was used."
+    },
+    {
+      "id": 8,
+      "title": "Demonstrate AD and Entra ID security controls",
+      "status": "partial",
+      "evidence": "Synthetic AD auditor and licence-boundary notes tested on fixtures. No directory or tenant was used."
+    },
+    {
+      "id": 9,
+      "title": "Publish a MITRE ATT&CK coverage matrix",
+      "status": "complete",
+      "evidence": "docs/ATTACK_COVERAGE.md, generated from rule tags with explicit scope caveats."
+    },
+    {
+      "id": 10,
+      "title": "Complete a sample ISO 27001 gap assessment",
+      "status": "complete",
+      "evidence": "docs/ISO27001_GAP_ASSESSMENT.md, a sample worksheet. It is not an audit or certification."
+    },
+    {
+      "id": 11,
+      "title": "Publish infrastructure and architecture diagrams",
+      "status": "complete",
+      "evidence": "docs/ARCHITECTURE_DIAGRAMS.md (Mermaid), consistent with ARCHITECTURE.md and LAB_SETUP.md."
+    },
+    {
+      "id": 12,
+      "title": "Record technical demonstration videos",
+      "status": "not_started",
+      "evidence": "No video recorded. A scripted walkthrough is ready in docs/DEMO_WALKTHROUGH.md."
+    },
+    {
+      "id": 13,
+      "title": "Publish sanitised investigation evidence",
+      "status": "fixture",
+      "evidence": "SHA-256 manifests and custody records are for synthetic artefacts only."
+    },
+    {
+      "id": 14,
+      "title": "Implement automated security testing",
+      "status": "partial",
+      "evidence": "36 local tests (RBAC, IDOR, SSRF, replay, self-approval). CI, Semgrep, Trivy and Gitleaks have not run."
+    }
+  ]
+}

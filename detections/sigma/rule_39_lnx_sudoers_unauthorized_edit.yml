@@ -1,0 +1,35 @@
+title: Linux Unauthorized Sudoers Modification or Failed Sudo Burst
+id: 10000000-0000-4000-8000-000000000039
+rule_key: LNX-SUDO-ESC
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Linux Unauthorized Sudoers Modification or Failed
+  Sudo Burst'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1548/003/
+tags:
+- attack.privilege_escalation
+- attack.t1548.003
+- attack.v15
+logsource:
+  product: linux
+  service: sudo
+required_fields:
+- EventCode
+- SudoViolationCount
+detection:
+  selection:
+    EventCode: 8002
+    SudoViolationCount_gte: 3
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-LNX-SUDO-ESC
+  negative: FIXTURE-NEG-LNX-SUDO-ESC

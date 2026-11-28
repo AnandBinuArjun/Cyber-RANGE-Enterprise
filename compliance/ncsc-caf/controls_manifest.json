@@ -1,0 +1,22 @@
+{
+  "framework": "ncsc-caf",
+  "disclaimer": "DISCLAIMER: These records represent engineering control-to-evidence mappings within the authorised CyberRange Enterprise validation lab. They do NOT constitute an accredited ISO/IEC 27001, NIST, NCSC CAF, or Cyber Essentials certification claim.",
+  "controls": [
+    {
+      "framework": "ncsc-caf",
+      "control_key": "C1.a",
+      "control_title": "Security Monitoring Coverage & Detection Testing",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/detections/runner.py",
+      "verification_test": "tests/unit/test_phases_1_to_5.py::test_phase2_detection_catalogue_and_fixture_runner"
+    },
+    {
+      "framework": "ncsc-caf",
+      "control_key": "D1.a",
+      "control_title": "Response and Recovery Plan with Verified Rollback",
+      "assessment_status": "implemented_verified",
+      "evidence_ref": "apps/api/cyberrange_api/response/executor.py",
+      "verification_test": "tests/unit/test_phases_1_to_5.py::test_phase4_action_executor_and_rollback"
+    }
+  ]
+}

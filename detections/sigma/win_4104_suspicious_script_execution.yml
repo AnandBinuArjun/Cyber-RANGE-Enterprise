@@ -1,0 +1,35 @@
+title: Suspicious PowerShell Script Block Execution (EventID 4104)
+id: 10000000-0000-4000-8000-000000000003
+rule_key: WIN-EXEC-4104
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Suspicious PowerShell Script Block Execution (EventID
+  4104)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1059/001/
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.v15
+logsource:
+  product: windows
+  service: powershell
+required_fields:
+- EventID
+- EncodedScore
+detection:
+  selection:
+    EventID: 4104
+    EncodedScore_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-WIN-EXEC-4104
+  negative: FIXTURE-NEG-WIN-EXEC-4104

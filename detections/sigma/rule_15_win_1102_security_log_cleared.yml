@@ -1,0 +1,34 @@
+title: Windows Security Audit Log Cleared (EventID 1102)
+id: 10000000-0000-4000-8000-000000000015
+rule_key: WIN-LOG-1102
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] Windows Security Audit Log Cleared (EventID 1102)'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1070/001/
+tags:
+- attack.defense_evasion
+- attack.t1070.001
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- LogClearedFlag
+detection:
+  selection:
+    EventID: 1102
+    LogClearedFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-WIN-LOG-1102
+  negative: FIXTURE-NEG-WIN-LOG-1102

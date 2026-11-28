@@ -1,0 +1,35 @@
+title: New Member Added to Privileged Active Directory Global Group
+id: 10000000-0000-4000-8000-000000000002
+rule_key: WIN-IAM-4728
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] New Member Added to Privileged Active Directory
+  Global Group'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1098/
+tags:
+- attack.persistence
+- attack.t1098
+- attack.v15
+logsource:
+  product: windows
+  service: security
+required_fields:
+- EventID
+- PrivilegedGroupMatch
+detection:
+  selection:
+    EventID: 4728
+    PrivilegedGroupMatch_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: critical
+test_fixtures:
+  positive: FIXTURE-POS-WIN-IAM-4728
+  negative: FIXTURE-NEG-WIN-IAM-4728

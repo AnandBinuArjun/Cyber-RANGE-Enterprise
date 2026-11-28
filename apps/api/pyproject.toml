@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberrange-api"
+version = "0.1.0"
+description = "CyberRange Enterprise Security Operations & Validation Lab API"
+readme = "README.md"
+authors = [{ name = "Anand Binu Arjun" }]
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "SQLAlchemy==2.1.9",
+    "alembic==1.20.1",
+    "asyncpg==0.32.0",
+    "aiosqlite==0.22.1",
+    "cryptography==50.0.2",
+    "python-jose==3.5.0",
+    "python-multipart==0.0.34",
+    "httpx==0.28.1",
+    "PyYAML==6.0.4",
+    "uvicorn==0.54.0",
+]
+
+[project.urls]
+Homepage = "https://abarjun.online"
+
+[tool.pytest.ini_options]
+testpaths = ["../../tests/unit", "../../tests/integration", "../../tests/security", "../../tests/e2e"]
+pythonpath = ["."]

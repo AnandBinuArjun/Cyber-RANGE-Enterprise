@@ -1,0 +1,35 @@
+title: AWS S3 Bucket Public Access Block Disabled or Public Policy Attached
+id: 10000000-0000-4000-8000-000000000044
+rule_key: CLOUD-AWS-S3-PUBLIC
+status: active
+version: 1.0.0
+owner: Detection Engineering Team
+backend: sigma
+description: '[FIXTURE-VALIDATED] AWS S3 Bucket Public Access Block Disabled or Public
+  Policy Attached'
+author: CyberRange Enterprise Lab
+date: '2026-11-27'
+last_validated: '2026-11-27T18:45:00Z'
+references:
+- https://attack.mitre.org/techniques/T1530/
+tags:
+- attack.exfiltration
+- attack.t1530
+- attack.v15
+logsource:
+  product: aws
+  service: cloudtrail
+required_fields:
+- EventCode
+- PublicBucketExposureFlag
+detection:
+  selection:
+    EventCode: 9004
+    PublicBucketExposureFlag_gte: 1
+  condition: selection
+falsepositives:
+- Authorised administrative maintenance within documented change window
+level: high
+test_fixtures:
+  positive: FIXTURE-POS-CLOUD-AWS-S3-PUBLIC
+  negative: FIXTURE-NEG-CLOUD-AWS-S3-PUBLIC
