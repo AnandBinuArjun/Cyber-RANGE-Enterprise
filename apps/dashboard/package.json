@@ -13,7 +13,7 @@
     "test:contracts": "node ../../tests/unit/verify_frontend_contracts.mjs"
   },
   "dependencies": {
-    "next": "15.2.4",
+    "next": "16.4.6",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
